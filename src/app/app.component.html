@@ -1,0 +1,112 @@
+<!-- src/app/app.component.html -->
+@if (isLoginPage()) {
+  <router-outlet />
+} @else {
+  <div class="app-shell">
+
+    <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon">🏥</span>
+          @if (!sidebarCollapsed) { <span class="brand-name">CitasMed</span> }
+        </div>
+        <button class="collapse-btn" (click)="sidebarCollapsed = !sidebarCollapsed">
+          {{ sidebarCollapsed ? '›' : '‹' }}
+        </button>
+      </div>
+
+      <!-- Avatar clickeable al perfil -->
+      <a routerLink="/perfil" class="doctor-profile"
+         [class.collapsed]="sidebarCollapsed" title="Mi perfil">
+        <div class="profile-avatar">
+          @if (doctorFoto()) {
+            <img [src]="doctorFoto()!" alt="foto" />
+          } @else {
+            <span>{{ doctorInicial() }}</span>
+          }
+        </div>
+        @if (!sidebarCollapsed) {
+          <div class="profile-info">
+            <p class="profile-nombre">{{ doctorNombre() }}</p>
+            <p class="profile-rol">{{ rolLabel() }}</p>
+          </div>
+          <span class="profile-arrow">›</span>
+        }
+      </a>
+
+      <nav class="sidebar-nav">
+
+        <a routerLink="/dashboard" routerLinkActive="active"
+           class="nav-item" title="Dashboard">
+          <span class="nav-icon">📊</span>
+          @if (!sidebarCollapsed) { <span>Dashboard</span> }
+        </a>
+
+        <a routerLink="/calendario" routerLinkActive="active"
+           class="nav-item" title="Calendario">
+          <span class="nav-icon">📅</span>
+          @if (!sidebarCollapsed) {
+            <span>Calendario</span>
+            @if (citasPendientes() > 0) {
+              <span class="badge-pending">{{ citasPendientes() }}</span>
+            }
+          } @else if (citasPendientes() > 0) {
+            <span class="badge-pending-dot"></span>
+          }
+        </a>
+
+        <a routerLink="/citas" routerLinkActive="active"
+           class="nav-item" title="Citas">
+          <span class="nav-icon">🗓️</span>
+          @if (!sidebarCollapsed) { <span>Citas</span> }
+        </a>
+
+        <a routerLink="/pacientes" routerLinkActive="active"
+           class="nav-item" title="Pacientes">
+          <span class="nav-icon">👤</span>
+          @if (!sidebarCollapsed) { <span>Pacientes</span> }
+        </a>
+
+        <!-- Sección exclusiva admin -->
+        @if (isAdmin()) {
+          <div class="nav-separator"></div>
+          @if (!sidebarCollapsed) {
+            <span class="nav-section-label">Administración</span>
+          }
+
+          <a routerLink="/admin" routerLinkActive="active"
+             class="nav-item nav-item-admin" title="Panel Admin">
+            <span class="nav-icon">🏛️</span>
+            @if (!sidebarCollapsed) { <span>Panel Global</span> }
+          </a>
+
+          <a routerLink="/doctores" routerLinkActive="active"
+             class="nav-item nav-item-admin" title="Doctores">
+            <span class="nav-icon">👨‍⚕️</span>
+            @if (!sidebarCollapsed) { <span>Doctores</span> }
+          </a>
+        }
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <a routerLink="/perfil" routerLinkActive="active"
+           class="nav-item nav-perfil" title="Mi perfil">
+          <span class="nav-icon">⚙️</span>
+          @if (!sidebarCollapsed) { <span>Mi perfil</span> }
+        </a>
+        <button class="logout-btn" (click)="logout()" title="Cerrar sesión">
+          <span>🚪</span>
+          @if (!sidebarCollapsed) { <span>Cerrar sesión</span> }
+        </button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+
+  </div>
+}
